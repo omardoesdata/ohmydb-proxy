@@ -188,3 +188,13 @@ def test_protocol_gap_decision_cannot_be_mutated():
         pass
     else:
         raise AssertionError("Protocol gap decision must be immutable")
+
+def test_strict_protocol_gap_blocks_and_preserves_reason():
+    result = evaluate_protocol_gap(
+        FailSafeMode.STRICT,
+        "unsupported frontend message",
+    )
+
+    assert result.action == ProtocolGapAction.BLOCK
+    assert "unsupported frontend message" in result.reason
+    assert "strict fail-safe mode blocks" in result.reason
