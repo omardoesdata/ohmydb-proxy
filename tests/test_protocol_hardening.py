@@ -313,3 +313,23 @@ def test_transaction_ready_state_preserves_multiple_portals():
 
     assert state.transaction_status == "T"
     assert set(state.portals) == {"p1", "p2"}
+
+@pytest.mark.asyncio
+async def test_close_unknown_portal_is_forwarded_without_client_response():
+    state = ConnectionState()
+    backend = MemoryWriter()
+    client = MemoryWriter()
+
+    payload = b"P" + cstring("missing_portal")
+    raw = frame("C", payload)
+
+    await _handle_frontend_message(
+        FrontendMessage("C", payload, raw),
+        backend,
+        client,
+        build_options(),
+        state,
+    )
+
+    assert bytes(backend.data) == raw
+    assert bytes(client.data) == b""
