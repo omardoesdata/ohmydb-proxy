@@ -133,3 +133,8 @@ def test_permissive_malformed_protocol_gap_is_allowed():
 def test_strict_mode_blocks_uninspectable_traffic_20261222():
     result = evaluate_protocol_gap(FailSafeMode.STRICT, 'uninspectable protocol traffic')
     assert result.action == ProtocolGapAction.BLOCK
+
+
+def test_balanced_mode_blocks_uninspectable_traffic_20261222():
+    result = evaluate_protocol_gap(FailSafeMode.BALANCED, 'uninspectable protocol traffic')
+    assert result.action == ProtocolGapAction.BLOCK
