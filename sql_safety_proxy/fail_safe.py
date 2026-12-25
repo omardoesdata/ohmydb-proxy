@@ -27,7 +27,7 @@ def evaluate_protocol_gap(
     mode: FailSafeMode,
     reason: str,
 ) -> ProtocolGapDecision:
-    """Decide whether uninspectable protocol traffic may reach PostgreSQL."""
+    """Decide whether uninspectable protocol traffic may reach PostgreSQL."""`r`n`r`n    mode = FailSafeMode(mode)
 
     if mode == FailSafeMode.PERMISSIVE:
         return ProtocolGapDecision(
@@ -43,3 +43,4 @@ def evaluate_protocol_gap(
             f"{reason}; {mode.value} fail-safe mode blocks uninspectable SQL"
         ),
     )
+
