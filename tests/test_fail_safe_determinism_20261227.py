@@ -5,3 +5,11 @@ def test_same_protocol_gap_produces_same_decision():
     second = evaluate_protocol_gap(FailSafeMode.BALANCED, 'prepared message could not be inspected')
 
     assert first == second
+
+
+def test_strict_and_balanced_block_the_same_protocol_gap():
+    reason = 'unsupported frontend message'
+    strict = evaluate_protocol_gap(FailSafeMode.STRICT, reason)
+    balanced = evaluate_protocol_gap(FailSafeMode.BALANCED, reason)
+
+    assert strict.action == balanced.action
