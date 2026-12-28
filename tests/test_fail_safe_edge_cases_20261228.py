@@ -5,3 +5,11 @@ def test_empty_reason_still_returns_block_decision():
 
     assert result.action == ProtocolGapAction.BLOCK
     assert result.reason.startswith('; balanced fail-safe mode blocks')
+
+
+def test_long_protocol_gap_reason_is_preserved():
+    reason = 'frontend message could not be safely inspected after protocol synchronization failure at message boundary'
+    result = evaluate_protocol_gap(FailSafeMode.STRICT, reason)
+
+    assert result.action == ProtocolGapAction.BLOCK
+    assert reason in result.reason
