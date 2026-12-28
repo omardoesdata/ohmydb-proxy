@@ -13,3 +13,11 @@ def test_long_protocol_gap_reason_is_preserved():
 
     assert result.action == ProtocolGapAction.BLOCK
     assert reason in result.reason
+
+
+def test_fail_safe_decision_contains_action_and_reason():
+    result = evaluate_protocol_gap(FailSafeMode.PERMISSIVE, 'unknown operation')
+
+    assert result.action == ProtocolGapAction.ALLOW
+    assert isinstance(result.reason, str)
+    assert 'unknown operation' in result.reason
